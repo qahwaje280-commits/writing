@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High Note - الوحدة الأولى: Get the Message</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #FFFDE7;
+            color: #333;
+            line-height: 1.8;
+            padding-bottom: 50px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* رأس الصفحة */
+        header {
+            background: linear-gradient(135deg, #FFD600 0%, #FFC107 100%);
+            padding: 30px 0;
+            text-align: center;
+            border-bottom: 5px solid #FF9800;
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.2);
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            color: #5D4037;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+        }
+        
+        header h2 {
+            color: #795548;
+            font-size: 1.5rem;
+            font-weight: normal;
+        }
+        
+        header .contact {
+            background-color: #FFECB3;
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #5D4037;
+            border: 2px dashed #FF9800;
+        }
+        
+        /* الفهرس */
+        .toc {
+            background-color: #FFF9C4;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 3px solid #FFD54F;
+            box-shadow: 0 5px 15px rgba(255, 213, 79, 0.2);
+        }
+        
+        .toc h3 {
+            color: #5D4037;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #FFD54F;
+            text-align: center;
+        }
+        
+        .toc ul {
+            list-style-type: none;
+            padding-right: 20px;
+        }
+        
+        .toc li {
+            margin-bottom: 12px;
+            padding-right: 10px;
+            position: relative;
+        }
+        
+        .toc li:before {
+            content: "•";
+            color: #FF9800;
+            font-size: 1.5rem;
+            position: absolute;
+            right: -15px;
+        }
+        
+        .toc a {
+            color: #5D4037;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            display: block;
+            padding: 8px 10px;
+            border-radius: 8px;
+        }
+        
+        .toc a:hover {
+            background-color: #FFECB3;
+            color: #D84315;
+            padding-right: 15px;
+        }
+        
+        /* أقسام الدروس */
+        .section {
+            background-color: #FFF9C4;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 3px solid #FFD54F;
+            box-shadow: 0 5px 15px rgba(255, 213, 79, 0.2);
+        }
+        
+        .section-title {
+            color: #5D4037;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #FFB300;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title:before {
+            content: "📘";
+            margin-left: 10px;
+            font-size: 1.5rem;
+        }
+        
+        /* النصوص ثنائية اللغة */
+        .bilingual-text {
+            background-color: #FFFDE7;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 2px solid #FFECB3;
+        }
+        
+        .text-block {
+            margin-bottom: 20px;
+        }
+        
+        .text-block:last-child {
+            margin-bottom: 0;
+        }
+        
+        .text-block h4 {
+            color: #5D4037;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #FFB300;
+        }
+        
+        .arabic-text {
+            color: #333;
+            font-size: 1.15rem;
+            line-height: 1.9;
+            text-align: right;
+            margin-bottom: 15px;
+        }
+        
+        .english-text {
+            color: #5D4037;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            text-align: left;
+            direction: ltr;
+            font-style: italic;
+            padding: 15px;
+            background-color: #FFECB3;
+            border-radius: 8px;
+            border-right: 4px solid #FFB300;
+        }
+        
+        /* أسئلة الفهم ثنائية اللغة */
+        .questions {
+            background-color: #FFF8E1;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 25px;
+            border: 2px dashed #FFB300;
+        }
+        
+        .questions h4 {
+            color: #5D4037;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .questions h4:before {
+            content: "❓";
+            margin-left: 10px;
+        }
+        
+        .question-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #FFFDE7;
+            border-radius: 8px;
+            border-right: 3px solid #FFD54F;
+        }
+        
+        .question-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .question-arabic {
+            color: #5D4037;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .question-english {
+            color: #795548;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #FFECB3;
+            border-radius: 5px;
+            font-style: italic;
+        }
+        
+        .answer-btn {
+            background-color: #FF9800;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .answer-btn:hover {
+            background-color: #F57C00;
+        }
+        
+        .answer {
+            color: #388E3C;
+            background-color: #E8F5E9;
+            padding: 12px;
+            border-radius: 8px;
+            border-right: 3px solid #4CAF50;
+            margin-top: 8px;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .answer-arabic {
+            margin-bottom: 5px;
+        }
+        
+        .answer-english {
+            color: #2E7D32;
+            font-size: 0.95rem;
+        }
+        
+        /* قسم الاستماع */
+        .listening-section {
+            background-color: #FFF3E0;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 3px solid #FFB74D;
+            text-align: center;
+        }
+        
+        .listening-section h3 {
+            color: #5D4037;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #FF9800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .listening-section h3:before {
+            content: "🎧";
+            margin-left: 10px;
+        }
+        
+        .audio-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .audio-btn {
+            background-color: #FF9800;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+        }
+        
+        .audio-btn:hover {
+            background-color: #F57C00;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(245, 124, 0, 0.3);
+        }
+        
+        .audio-btn:before {
+            content: "🔊";
+            margin-left: 8px;
+        }
+        
+        .slow-btn:before {
+            content: "🐢";
+        }
+        
+        .stop-btn {
+            background-color: #F44336;
+        }
+        
+        .stop-btn:hover {
+            background-color: #D32F2F;
+        }
+        
+        .stop-btn:before {
+            content: "⏹️";
+        }
+        
+        .rate-control {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+            background-color: #FFECB3;
+            padding: 15px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+        
+        .rate-control label {
+            color: #5D4037;
+            font-weight: bold;
+            margin-left: 15px;
+        }
+        
+        .rate-control input {
+            width: 200px;
+            margin: 0 15px;
+        }
+        
+        /* قسم الكتابة */
+        .writing-section {
+            background-color: #E8F5E9;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 3px solid #81C784;
+        }
+        
+        .writing-section h3 {
+            color: #2E7D32;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #4CAF50;
+            display: flex;
+            align-items: center;
+        }
+        
+        .writing-section h3:before {
+            content: "✍️";
+            margin-left: 10px;
+        }
+        
+        /* تمارين المفردات مع اختيار الإجابة */
+        .vocab-exercises {
+            background-color: #E3F2FD;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 3px solid #64B5F6;
+        }
+        
+        .vocab-exercises h3 {
+            color: #1565C0;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #1976D2;
+            display: flex;
+            align-items: center;
+        }
+        
+        .vocab-exercises h3:before {
+            content: "📚";
+            margin-left: 10px;
+        }
+        
+        .exercise {
+            background-color: #FFF;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 2px solid #BBDEFB;
+        }
+        
+        .exercise:last-child {
+            margin-bottom: 0;
+        }
+        
+        .exercise h4 {
+            color: #1565C0;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .exercise-arabic {
+            color: #1565C0;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .exercise-english {
+            color: #1976D2;
+            margin-bottom: 15px;
+            padding: 10px;
+            background-color: #E3F2FD;
+            border-radius: 5px;
+            font-style: italic;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .option {
+            background-color: #E3F2FD;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 1px solid #90CAF9;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            background-color: #BBDEFB;
+        }
+        
+        .option.selected {
+            background-color: #FFECB3;
+            border-color: #FFB300;
+        }
+        
+        .option.correct-answer {
+            background-color: #C8E6C9;
+            border-color: #4CAF50;
+        }
+        
+        .option.incorrect-answer {
+            background-color: #FFCDD2;
+            border-color: #F44336;
+        }
+        
+        .check-btn {
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .check-btn:hover {
+            background-color: #1976D2;
+        }
+        
+        .show-answer-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        
+        .show-answer-btn:hover {
+            background-color: #388E3C;
+        }
+        
+        .feedback {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background-color: #E8F5E9;
+            color: #2E7D32;
+            border-right: 3px solid #4CAF50;
+        }
+        
+        .feedback.incorrect {
+            background-color: #FFEBEE;
+            color: #C62828;
+            border-right: 3px solid #F44336;
+        }
+        
+        /* تذييل الصفحة */
+        footer {
+            background: linear-gradient(135deg, #FFD600 0%, #FFC107 100%);
+            padding: 25px 0;
+            text-align: center;
+            border-top: 5px solid #FF9800;
+            margin-top: 40px;
+            color: #5D4037;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .footer-contact {
+            background-color: #FFECB3;
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 30px;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #5D4037;
+            border: 2px dashed #FF9800;
+        }
+        
+        /* التجاوب مع الشاشات المختلفة */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .section, .toc, .listening-section, .writing-section, .vocab-exercises {
+                padding: 20px;
+            }
+            
+            .audio-controls {
+                flex-direction: column;
+            }
+            
+            .audio-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="container">
+            <h1>HIGH NOTE 2008 - الوحدة الأولى</h1>
+            <h2>GET THE MESSAGE - توصيل الرسالة</h2>
+            <div class="contact">محمود عوني - 0799808545</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- الفهرس -->
+        <section class="toc">
+            <h3>فهرس محتويات القسم القرائي</h3>
+            <ul>
+                <li><a href="#lesson1">الدرس 1A: التواصل عبر الزمن</a></li>
+                <li><a href="#lesson2">الدرس 2A: التواصل مع الحيوانات (جين جودال)</a></li>
+                <li><a href="#lesson7">الدرس 7A: الذكاء الاصطناعي المنظم مفيد للأطفال</a></li>
+                <li><a href="#review">المراجعة: اللغة المشتركة القادمة</a></li>
+                <li><a href="#vocab">تمارين المفردات والقواعد المتعلقة بالقراءة</a></li>
+                <li><a href="#listening">قسم الاستماع</a></li>
+                <li><a href="#writing">قسم الكتابة</a></li>
+            </ul>
+        </section>
+
+        <!-- قسم الاستماع -->
+        <section class="listening-section" id="listening">
+            <h3>قسم الاستماع - النصوص المسموعة</h3>
+            <p style="margin-bottom: 25px; color: #5D4037; font-size: 1.1rem;">استمع إلى نصوص الوحدة بصوت واضح وبطئ مع إمكانية التحكم في سرعة التشغيل</p>
+            
+            <div class="audio-controls">
+                <button class="audio-btn" onclick="playText('text1', 0.7)">الاستماع للنص 1 (بطيء)</button>
+                <button class="audio-btn" onclick="playText('text1', 1)">الاستماع للنص 1 (طبيعي)</button>
+                <button class="audio-btn stop-btn" onclick="stopAudio()">إيقاف الصوت</button>
+                <button class="audio-btn" onclick="playText('text2', 0.7)">الاستماع للنص 2 (بطيء)</button>
+                <button class="audio-btn" onclick="playText('text2', 1)">الاستماع للنص 2 (طبيعي)</button>
+            </div>
+            
+            <div class="rate-control">
+                <label for="rate">سرعة التشغيل:</label>
+                <input type="range" id="rate" min="0.5" max="1.5" step="0.1" value="0.8">
+                <span id="rateValue">0.8</span>
+            </div>
+            
+            <div id="currentText" style="background-color: #FFECB3; padding: 15px; border-radius: 10px; margin-top: 20px; display: none;">
+                <h4 style="color: #5D4037; margin-bottom: 10px;">النص قيد التشغيل:</h4>
+                <p id="playingText" style="color: #333;"></p>
+            </div>
+        </section>
+
+        <!-- الدرس 1A -->
+        <section class="section" id="lesson1">
+            <h3 class="section-title">الدرس 1A: التواصل عبر الزمن</h3>
+            
+            <div class="bilingual-text">
+                <div class="text-block">
+                    <h4>النص الأساسي:</h4>
+                    <div class="arabic-text">
+                        منذ فجر التاريخ، أصبح الناس يستخدمون طرقاً مختلفة للتواصل عن بعد. في العصور القديمة، استخدموا إشارات الدخان، وبعد تطور الكتابة، اخترعوا طريقة أكثر براعة لتوصيل الرسائل؛ على سبيل المثال، إرسال رسالة في زجاجة. في مطلع القرن العشرين، تم العثور على زجاجات أرسلها أشخاص كانوا مسافرين على متن السفينة تيتانيك. وقد ظهرت إلى النور أيضاً قصص أكثر سعادة. في عام 1956، ألقى السويدي أكه فيكتغ رسالة في البحر، على أمل أن تصل إلى زوجته المستقبلية. وبعد عامين، تلقى رسالة من فتاة صقلية تدعى باولينا، التي عثرت على زجاجته بعد وقت قصير من زواجهما!
+                    </div>
+                    <div class="english-text">
+                        Since the dawn of time, people have been using different ways of communicating at a distance. In ancient times, they used smoke signals and after writing developed, they invented more ingenious method delivering messages; for example, sending a message in a bottle. At the turn of the 20th century, bottles were found which had been sent by people who were travelling on board the Titanic. Happier stories have also come to light. In 1956, Ake Viking, a Swede, tossed a letter into the sea, hoping it would reach his future wife. Two years later, he received a letter from a Sicilian girl, Paolina, who had found his bottle and soon after they were married!
+                    </div>
+                </div>
+                
+                <div class="text-block">
+                    <div class="arabic-text">
+                        اختراع التلغراف في عام 1837 سرّع التواصل بشكل كبير. تم القبض على مجرم، جون تاويل، بعد هروبه بالقطار إلى لندن. أُرسلت برقية إلى شرطة لندن، وكانوا ينتظرونه عند وصوله.
+                    </div>
+                    <div class="english-text">
+                        The invention of the telegraph in 1837 sped up communication dramatically. A criminal, John Tawell, was caught after he had escaped on the train to London. A telegram was sent to the London police, and they were waiting for him when he arrived there.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="questions">
+                <h4>أسئلة الفهم - Reading Comprehension Questions:</h4>
+                
+                <div class="question-item">
+                    <div class="question-arabic">1. استشهد بالجملة التي تشير إلى أن الناس يستخدمون أنواعًا من التواصل منذ آلاف السنين.</div>
+                    <div class="question-english">Quote the sentence which indicates that people have been using types of communicating since thousands of years.</div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer1')">عرض الإجابة / Show Answer</button>
+                    <div class="answer" id="answer1">
+                        <div class="answer-arabic">"Since the dawn of time, people have been using different ways of communicating at a distance."</div>
+                        <div class="answer-english">"Since the dawn of time, people have been using different ways of communicating at a distance."</div>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-arabic">2. اذكر طريقتين استخدمهما الناس للتواصل بعد تطور الكتابة.</div>
+                    <div class="question-english">Two ways people used to communicate after the development of writing. Mention them.</div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer2')">عرض الإجابة / Show Answer</button>
+                    <div class="answer" id="answer2">
+                        <div class="answer-arabic">إرسال رسالة في زجاجة، استخدام التلغراف.</div>
+                        <div class="answer-english">Sending a message in a bottle, using the telegraph.</div>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-arabic">3. اذكر الطريقة التي استخدمها الناس للتواصل قبل تطور الكتابة.</div>
+                    <div class="question-english">Write down the way that people used to communicate before writing developed.</div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer3')">عرض الإجابة / Show Answer</button>
+                    <div class="answer" id="answer3">
+                        <div class="answer-arabic">إشارات الدخان.</div>
+                        <div class="answer-english">Smoke signals.</div>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-arabic">8. اذكر مثالًا واحدًا يوضح كيف استفاد الناس من اختراع التلغراف.</div>
+                    <div class="question-english">Write down one example to prove how telegraph sped up communicating.</div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer8')">عرض الإجابة / Show Answer</button>
+                    <div class="answer" id="answer8">
+                        <div class="answer-arabic">القبض على المجرم جون تاويل بعد إرسال برقية إلى شرطة لندن.</div>
+                        <div class="answer-english">The criminal John Tawell was caught after sending a telegram to the London police.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الدرس 2A -->
+        <section class="section" id="lesson2">
+            <h3 class="section-title">الدرس 2A: التواصل مع الحيوانات (جين جودال)</h3>
+            
+            <div class="bilingual-text">
+                <div class="text-block">
+                    <h4>النص الأساسي:</h4>
+                    <div class="arabic-text">
+                        نحن نعلم بأن بعض الحيوانات تفهم إرشادات أساسية، مما يسمح للمسافرين بالسيطرة على أحصنتهم أو جمالهم، على سبيل المثال. لكن بالرغم من أن بعض الحيوانات الأكثر ذكاءً يمكنها معرفة ما نريد منهم فعله، إلا أننا افترضنا لفترة طويلة أن التواصل مع - وبين - الحيوانات يجب أن يكون محدودًا. ومع ذلك، بفضل العمل الذي قامت به عالمة الطبيعة جين جودال منذ الستينيات، يجب أن نأخذ احتمالية أن بعض الحيوانات يمكنها فهم ما نقوله والتعبير عن أفكار معقدة على محمل الجد.
+                    </div>
+                    <div class="english-text">
+                        We know that some animals understand basic instructions, allowing travellers to control their horses or camels, for example. But although some of the more intelligent animals can figure out what we want them to do, we have long assumed that communication with – and between – animals must be limited. However, thanks to the work done by the naturalist Jane Goodall since the 1960s, we should take the possibility seriously that some animals can both take in what we are saying and get across complex ideas.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="questions">
+                <h4>أسئلة الفهم - Reading Comprehension Questions:</h4>
+                
+                <div class="question-item">
+                    <div class="question-arabic">1. ماذا يحدث عندما تفهم بعض الحيوانات تعليمات أساسية؟</div>
+                    <div class="question-english">What happens when some animals understand basic instructions?</div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer2_1')">عرض الإجابة / Show Answer</button>
+                    <div class="answer" id="answer2_1">
+                        <div class="answer-arabic">يسمح للمسافرين بالسيطرة على أحصنتهم أو جمالهم.</div>
+                        <div class="answer-english">It allows travellers to control their horses or camels.</div>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-arabic">2. يذكر الكاتب حيوانين قادرين على فهم تعليمات أساسية. اذكرهما.</div>
+                    <div class="question-english">The writer mentions some animals who are able to understand basic instructions. Write these two animals down.</div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer2_2')">عرض الإجابة / Show Answer</button>
+                    <div class="answer" id="answer2_2">
+                        <div class="answer-arabic">الخيل (horses) والجمال (camels).</div>
+                        <div class="answer-english">Horses and camels.</div>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-arabic">5. توصل عمل جين إلى نتيجتين مهمتين. اذكرهما.</div>
+                    <div class="question-english">Jane's work came up with two important findings. Mention them.</div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer2_5')">عرض الإجابة / Show Answer</button>
+                    <div class="answer" id="answer2_5">
+                        <div class="answer-arabic">1. بعض الحيوانات يمكنها فهم ما نقوله. 2. بعض الحيوانات يمكنها التعبير عن أفكار معقدة.</div>
+                        <div class="answer-english">1. Some animals can understand what we say. 2. Some animals can express complex ideas.</div>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-arabic">12. ما هما أهم اكتشافين قامت بهما جين؟</div>
+                    <div class="question-english">What were the two most important discoveries that Jane made?</div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer2_12')">عرض الإجابة / Show Answer</button>
+                    <div class="answer" id="answer2_12">
+                        <div class="answer-arabic">يمكن للشمبانزي استخدام الأدوات والتواصل بلغة الإشارة.</div>
+                        <div class="answer-english">The chimpanzees could use tools and communicate using sign language.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- الدرس 7A -->
+        <section class="section" id="lesson7">
+            <h3 class="section-title">الدرس 7A: الذكاء الاصطناعي المنظم مفيد للأطفال</h3>
+            
+            <div class="bilingual-text">
+                <div class="text-block">
+                    <h4>النص الأساسي:</h4>
+                    <div class="arabic-text">
+                        يشير الذكاء الاصطناعي (AI) إلى كيفية قيام الحواسيب بمهام عادة ما تنجز عن طريق الذكاء البشري. ونتيجة لذلك، تستطيع حواسيب الذكاء الاصطناعي الآن القيام بأعمال مذهلة، تتضمن كتابة الأغاني، حل المشكلات العلمية و حتى أيضًا المساعدة في إيجاد علاجات للأمراض. يستخدم الناس أيضًا الذكاء الاصطناعي أكثر فأكثر في الحياة اليومية وبالرغم من أنه سهل الكثير من مظاهر الحياة بشكل أكبر، قد يجعل أشياء أكثر سوءاً خاصة للأطفال!
+                    </div>
+                    <div class="english-text">
+                        Artificial Intelligence (AI) refers to how computers can do tasks that are usually done by intelligent humans. As a result, AI computers can now do amazing things, including writing songs, solving scientific problems and even helping to find cures for diseases. People are also using AI more and more in everyday life and although it might make many aspects of life easier, it could also make things worse, especially for our children.
+                    </div>
+                </div>
+                
+                <div class="text-block">
+                    <div class="arabic-text">
+                        ومع ذلك، تأمل بعض البلدان مثل الأردن في استخدام الذكاء الاصطناعي بشكل معقول. وتفيد اليونيدو بأن العديد من الصناعات قد عملت معًا لوضع خطة لاستخدام الذكاء الاصطناعي في تنمية البلد على مدى السنوات الخمس المقبلة. الأردن في وضع جيد لاستخدام الذكاء الاصطناعي لأنه في طليعة التكنولوجيا.
+                    </div>
+                    <div class="english-text">
+                        However, some countries like Jordan are hoping to use AI sensibly. UNIDO reports that many industries have worked together to create a plan for using AI in the country's development over the next five years. Jordan is in a good position for using AI as it is at the forefront of technology.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="questions">
+                <h4>أسئلة الفهم - Reading Comprehension Questions:</h4>
+                
+                <div class="question-item">
+                    <div class="question-arabic">1. استشهد بالجملة التي تشير إلى تعريف الذكاء الاصطناعي.</div>
+                    <div class="question-english">Quote the sentence which indicates the definition of AI.</div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer7_1')">عرض الإجابة / Show Answer</button>
+                    <div class="answer" id="answer7_1">
+                        <div class="answer-arabic">"Artificial Intelligence (AI) refers to how computers can do tasks that are usually done by intelligent humans."</div>
+                        <div class="answer-english">"Artificial Intelligence (AI) refers to how computers can do tasks that are usually done by intelligent humans."</div>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-arabic">9. اذكر القطاعات التي ستستفيد من الذكاء الاصطناعي في الأردن.</div>
+                    <div class="question-english">Mention the sectors that will benefit from AI in Jordan.</div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer7_9')">عرض الإجابة / Show Answer</button>
+                    <div class="answer" id="answer7_9">
+                        <div class="answer-arabic">العلوم، الاستثمار، الخدمات الحكومية.</div>
+                        <div class="answer-english">Science, investment, government services.</div>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-arabic">15. اكتب وجهة نظر مجلة تايم.</div>
+                    <div class="question-english">Write down the point of view of Time magazine.</div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer7_15')">عرض الإجابة / Show Answer</button>
+                    <div class="answer" id="answer7_15">
+                        <div class="answer-arabic">ما لم نبدأ في التحكم في كيفية استخدام الذكاء الاصطناعي، "سيكون الأطفال هم الخاسرون الأكبر".</div>
+                        <div class="answer-english">Unless we start to control how we use AI, 'kids will be the biggest losers.'</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- المراجعة -->
+        <section class="section" id="review">
+            <h3 class="section-title">المراجعة: اللغة المشتركة القادمة</h3>
+            
+            <div class="bilingual-text">
+                <div class="text-block">
+                    <h4>النص الأساسي:</h4>
+                    <div class="arabic-text">
+                        كشفت دراسة حديثة في المملكة المتحدة أن حوالي 25% فقط من البالغين في المملكة المتحدة يمكنهم إجراء محادثة بلغة أجنبية. يُعزى ذلك إلى مزيج من الأسباب الثقافية والسياسات الحكومية السابقة. ومع ذلك، يتم الآن إعطاء الأولوية لتعلم اللغة في المدارس. الفرنسية والإسبانية والألمانية هي ثلاث لغات من أهم اللغات.
+                    </div>
+                    <div class="english-text">
+                        A recent study in the UK revealed that only about 25% of adults in the UK can hold a conversation in a foreign language. This was attributed to a mixture of cultural reasons and past government policies. However, language learning is now being prioritised in schools. French, Spanish and German are three of the languages identified as the most important.
+                    </div>
+                </div>
+                
+                <div class="text-block">
+                    <div class="arabic-text">
+                        فيما يتعلق بالسفر، فإن اللغة الصينية هي اللغة الأكثر تحدثًا في العالم، ولكن نظرًا لأنها معقدة، فهي ليست اللغة المثالية المشتركة. من السهل أن توصل رسالتك في فندق أو مطعم باللغتين الإسبانية والفرنسية، ولكن لا يتم التحدث بها على نطاق واسع أو بسهولة تعلم اللغة الإنجليزية. لذا، يبدو أن الإنجليزية كوسيلة للاتصالات الدولية موجودة لتبقى.
+                    </div>
+                    <div class="english-text">
+                        As far as travel is concerned, Chinese is the most spoken language in the world, but as it is complex, it isn’t the ideal lingua franca. It is easy to get your message across in a hotel or restaurant in Spanish and French, but neither is as widely spoken or as simple to learn as English. So, English as a vehicle of international communication would seem to be here to stay.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="questions">
+                <h4>أسئلة الفهم - Reading Comprehension Questions:</h4>
+                
+                <div class="question-item">
+                    <div class="question-arabic">1. استشهد بالجملة التي تشير إلى أن ربع البالغين فقط في المملك المتحدة يتحدثون أكثر من لغة.</div>
+                    <div class="question-english">Quote the sentence which indicates that only a quarter of adults in the UK speak more than one language.</div>
+                    <button class="answer-btn" onclick="toggleAnswer('answerR_1')">عرض الإجابة / Show Answer</button>
+                    <div class="answer" id="answerR_1">
+                        <div class="answer-arabic">"only about 25% of adults in the UK can hold a conversation in a foreign language."</div>
+                        <div class="answer-english">"only about 25% of adults in the UK can hold a conversation in a foreign language."</div>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-arabic">4. يذكر النص اللغات الثلاث الأكثر أهمية. اكتب هذه اللغات.</div>
+                    <div class="question-english">The text states the three most significant languages. Write these languages down.</div>
+                    <button class="answer-btn" onclick="toggleAnswer('answerR_4')">عرض الإجابة / Show Answer</button>
+                    <div class="answer" id="answerR_4">
+                        <div class="answer-arabic">الفرنسية، الإسبانية، الألمانية.</div>
+                        <div class="answer-english">French, Spanish, German.</div>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-arabic">13. لماذا لا يعتبر الناس الصينية اللغة المشتركة المثالية؟</div>
+                    <div class="question-english">Why don't people consider Chinese as the ideal lingua franca?</div>
+                    <button class="answer-btn" onclick="toggleAnswer('answerR_13')">عرض الإجابة / Show Answer</button>
+                    <div class="answer" id="answerR_13">
+                        <div class="answer-arabic">لأنها معقدة (it is complex).</div>
+                        <div class="answer-english">Because it is complex.</div>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-arabic">14. اذكر اللغة الأكثر تحدثًا في العالم.</div>
+                    <div class="question-english">Mention the language which is the most spoken language in the World.</div>
+                    <button class="answer-btn" onclick="toggleAnswer('answerR_14')">عرض الإجابة / Show Answer</button>
+                    <div class="answer" id="answerR_14">
+                        <div class="answer-arabic">الصينية (Chinese).</div>
+                        <div class="answer-english">Chinese.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- تمارين المفردات مع اختيار الإجابة -->
+        <section class="vocab-exercises" id="vocab">
+            <h3>تمارين المفردات والقواعد المتعلقة بالقراءة<br>Vocabulary and Grammar Exercises</h3>
+            
+            <!-- تمرين 1 -->
+            <div class="exercise" id="exercise1">
+                <h4>تمرين 1: المتلازمات اللفظية (Collocations)</h4>
+                <div class="exercise-arabic">اختر الإجابة الصحيحة:</div>
+                <div class="exercise-english">Choose the correct answer:</div>
+                
+                <div class="question-item">
+                    <div class="question-arabic">1. I tried to ______ contact with her after she moved abroad.</div>
+                    <div class="question-english">I tried to ______ contact with her after she moved abroad.</div>
+                    
+                    <div class="options">
+                        <div class="option" data-correct="false" onclick="selectOption(this, 'exercise1')">A. do</div>
+                        <div class="option" data-correct="true" onclick="selectOption(this, 'exercise1')">B. make</div>
+                        <div class="option" data-correct="false" onclick="selectOption(this, 'exercise1')">C. take</div>
+                        <div class="option" data-correct="false" onclick="selectOption(this, 'exercise1')">D. put</div>
+                    </div>
+                    
+                    <button class="check-btn" onclick="checkAnswer('exercise1')">تحقق من إجابتك / Check Answer</button>
+                    <button class="show-answer-btn" onclick="showAnswer('exercise1')">عرض الإجابة الصحيحة / Show Correct Answer</button>
+                    
+                    <div class="feedback" id="feedback-exercise1"></div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-arabic">2. Since the dawn of time, messages were ______ by a messenger.</div>
+                    <div class="question-english">Since the dawn of time, messages were ______ by a messenger.</div>
+                    
+                    <div class="options">
+                        <div class="option" data-correct="false" onclick="selectOption(this, 'exercise1')">A. wrote</div>
+                        <div class="option" data-correct="false" onclick="selectOption(this, 'exercise1')">B. shouted</div>
+                        <div class="option" data-correct="true" onclick="selectOption(this, 'exercise1')">C. passed on</div>
+                        <div class="option" data-correct="false" onclick="selectOption(this, 'exercise1')">D. threw</div>
+                    </div>
+                    
+                    <button class="check-btn" onclick="checkAnswer('exercise1')">تحقق من إجابتك / Check Answer</button>
+                    <button class="show-answer-btn" onclick="showAnswer('exercise1')">عرض الإجابة الصحيحة / Show Correct Answer</button>
+                    
+                    <div class="feedback" id="feedback-exercise1-2"></div>
+                </div>
+            </div>
+            
+            <!-- تمرين 2 -->
+            <div class="exercise" id="exercise2">
+                <h4>تمرين 2: الأفعال المركبة (Phrasal Verbs)</h4>
+                <div class="exercise-arabic">اختر الإجابة الصحيحة:</div>
+                <div class="exercise-english">Choose the correct answer:</div>
+                
+                <div class="question-item">
+                    <div class="question-arabic">1. I was embarrassed when he ______ that I had made some basic spelling mistakes.</div>
+                    <div class="question-english">I was embarrassed when he ______ that I had made some basic spelling mistakes.</div>
+                    
+                    <div class="options">
+                        <div class="option" data-correct="false" onclick="selectOption(this, 'exercise2')">A. took in</div>
+                        <div class="option" data-correct="false" onclick="selectOption(this, 'exercise2')">B. figured out</div>
+                        <div class="option" data-correct="false" onclick="selectOption(this, 'exercise2')">C. came across</div>
+                        <div class="option" data-correct="true" onclick="selectOption(this, 'exercise2')">D. pointed out</div>
+                    </div>
+                    
+                    <button class="check-btn" onclick="checkAnswer('exercise2')">تحقق من إجابتك / Check Answer</button>
+                    <button class="show-answer-btn" onclick="showAnswer('exercise2')">عرض الإجابة الصحيحة / Show Correct Answer</button>
+                    
+                    <div class="feedback" id="feedback-exercise2"></div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-arabic">2. It was cloudy, but he could still ______ the distant star.</div>
+                    <div class="question-english">It was cloudy, but he could still ______ the distant star.</div>
+                    
+                    <div class="options">
+                        <div class="option" data-correct="true" onclick="selectOption(this, 'exercise2')">A. make out</div>
+                        <div class="option" data-correct="false" onclick="selectOption(this, 'exercise2')">B. wipe out</div>
+                        <div class="option" data-correct="false" onclick="selectOption(this, 'exercise2')">C. come across</div>
+                        <div class="option" data-correct="false" onclick="selectOption(this, 'exercise2')">D. pointed out</div>
+                    </div>
+                    
+                    <button class="check-btn" onclick="checkAnswer('exercise2')">تحقق من إجابتك / Check Answer</button>
+                    <button class="show-answer-btn" onclick="showAnswer('exercise2')">عرض الإجابة الصحيحة / Show Correct Answer</button>
+                    
+                    <div class="feedback" id="feedback-exercise2-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الكتابة -->
+        <section class="writing-section" id="writing">
+            <h3>قسم الكتابة (منفصل)<br>Writing Section (Separate)</h3>
+            <p style="color: #2E7D32; font-size: 1.2rem; margin-bottom: 20px; font-weight: bold;">مقالة تحليلية - الذكاء الاصطناعي المنظم مفيد للأطفال<br>Analytical Essay - Regulated AI is Good for Children</p>
+            
+            <div style="background-color: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; border: 2px solid #C8E6C9;">
+                <h4 style="color: #2E7D32; margin-bottom: 15px;">تعليمات الكتابة / Writing Instructions:</h4>
+                <ul style="padding-right: 20px; color: #333;">
+                    <li style="margin-bottom: 10px;">ابدأ بمقدمة تجذب انتباه القارئ وتعرض موضوع المقالة.<br>Start with an introduction that attracts the reader's attention and presents the topic of the essay.</li>
+                    <li style="margin-bottom: 10px;">استخدم فقرة لكل فكرة رئيسية مع أدلة تدعمها.<br>Use a paragraph for each main idea with evidence to support it.</li>
+                    <li style="margin-bottom: 10px;">ابدأ كل فقرة بجملة موضوعية توضح الفكرة الرئيسية.<br>Start each paragraph with a topic sentence that clarifies the main idea.</li>
+                    <li style="margin-bottom: 10px;">تذكر تضمين المصادر التي بحثت عنها لكل فكرة.<br>Remember to include the sources you researched for each idea.</li>
+                    <li>اكتب خاتمة تلخص ما ذكرته في المقالة.<br>Write a conclusion that summarizes what you have mentioned in the essay.</li>
+                </ul>
+            </div>
+            
+            <div style="background-color: #F1F8E9; padding: 20px; border-radius: 10px; border: 2px dashed #81C784;">
+                <h4 style="color: #2E7D32; margin-bottom: 15px;">موضوع المقالة / Essay Topic:</h4>
+                <p style="color: #333; font-size: 1.1rem; line-height: 1.8;">
+                    اكتب مقالة تحليلية عن موضوع "الذكاء الاصطناعي المنظم مفيد للأطفال" من خلال مناقشة النقاط التالية:<br>
+                    Write an analytical essay on the topic "Regulated AI is Good for Children" by discussing the following points:<br><br>
+                    1. تعريف الذكاء الاصطناعي وإمكانياته.<br>Definition of AI and its capabilities.<br>
+                    2. إيجابيات استخدام الذكاء الاصطناعي في التعليم.<br>Advantages of using AI in education.<br>
+                    3. مخاطر الذكاء الاصطناعي غير المنظم على الأطفال.<br>Risks of unregulated AI for children.<br>
+                    4. أهمية التنظيم والرقابة في استخدام الذكاء الاصطناعي.<br>The importance of regulation and supervision in using AI.<br>
+                    5. رؤية مستقبلية للاستفادة من الذكاء الاصطناعي في تطوير قدرات الأطفال.<br>A future vision for utilizing AI in developing children's abilities.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="container">
+            <p>HIGH NOTE 2008 - الوحدة الأولى: GET THE MESSAGE</p>
+            <div class="footer-contact">إعداد: محمود عوني - 0799808545</div>
+        </div>
+    </footer>
+
+    <script>
+        // نصين للاستماع
+        const texts = {
+            text1: `Since the dawn of time, people have been using different ways of communicating at a distance. In ancient times, they used smoke signals and after writing developed, they invented more ingenious method delivering messages; for example, sending a message in a bottle. At the turn of the 20th century, bottles were found which had been sent by people who were travelling on board the Titanic. Happier stories have also come to light. In 1956, Ake Viking, a Swede, tossed a letter into the sea, hoping it would reach his future wife. Two years later, he received a letter from a Sicilian girl, Paolina, who had found his bottle and soon after they were married!`,
+            
+            text2: `We know that some animals understand basic instructions, allowing travellers to control their horses or camels, for example. But although some of the more intelligent animals can figure out what we want them to do, we have long assumed that communication with – and between – animals must be limited. However, thanks to the work done by the naturalist Jane Goodall since the 1960s, we should take the possibility seriously that some animals can both take in what we are saying and get across complex ideas.`
+        };
+        
+        const arabicTexts = {
+            text1: `منذ فجر التاريخ، أصبح الناس يستخدمون طرقاً مختلفة للتواصل عن بعد. في العصور القديمة، استخدموا إشارات الدخان، وبعد تطور الكتابة، اخترعوا طريقة أكثر براعة لتوصيل الرسائل؛ على سبيل المثال، إرسال رسالة في زجاجة. في مطلع القرن العشرين، تم العثور على زجاجات أرسلها أشخاص كانوا مسافرين على متن السفينة تيتانيك. وقد ظهرت إلى النور أيضاً قصص أكثر سعادة. في عام 1956، ألقى السويدي أكه فيكتغ رسالة في البحر، على أمل أن تصل إلى زوجته المستقبلية. وبعد عامين، تلقى رسالة من فتاة صقلية تدعى باولينا، التي عثرت على زجاجته بعد وقت قصير من زواجهما!`,
+            
+            text2: `نحن نعلم بأن بعض الحيوانات تفهم إرشادات أساسية، مما يسمح للمسافرين بالسيطرة على أحصنتهم أو جمالهم، على سبيل المثال. لكن بالرغم من أن بعض الحيوانات الأكثر ذكاءً يمكنها معرفة ما نريد منهم فعله، إلا أننا افترضنا لفترة طويلة أن التواصل مع - وبين - الحيوانات يجب أن يكون محدودًا. ومع ذلك، بفضل العمل الذي قامت به عالمة الطبيعة جين جودال منذ الستينيات، يجب أن نأخذ احتمالية أن بعض الحيوانات يمكنها فهم ما نقوله والتعبير عن أفكار معقدة على محمل الجد.`
+        };
+        
+        let currentSpeech = null;
+        const rateControl = document.getElementById('rate');
+        const rateValue = document.getElementById('rateValue');
+        const currentTextDiv = document.getElementById('currentText');
+        const playingTextEl = document.getElementById('playingText');
+        
+        // تحديث عرض قيمة سرعة التشغيل
+        rateControl.addEventListener('input', function() {
+            rateValue.textContent = this.value;
+        });
+        
+        // دالة تشغيل النص
+        function playText(textId, rate = null) {
+            // إيقاف أي كلام جاري
+            if (currentSpeech) {
+                window.speechSynthesis.cancel();
+            }
+            
+            // تحديد سرعة التشغيل
+            const speechRate = rate || rateControl.value;
+            
+            // الحصول على النص المناسب
+            const text = texts[textId];
+            const arabicText = arabicTexts[textId];
+            
+            // عرض النص الجاري تشغيله
+            currentTextDiv.style.display = 'block';
+            playingTextEl.textContent = arabicText.substring(0, 100) + '...';
+            
+            // إنشاء كائن SpeechSynthesisUtterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = parseFloat(speechRate);
+            utterance.lang = 'en-US';
+            utterance.volume = 1;
+            
+            // عند انتهاء الكلام
+            utterance.onend = function() {
+                currentTextDiv.style.display = 'none';
+                currentSpeech = null;
+            };
+            
+            // عند حدوث خطأ
+            utterance.onerror = function(event) {
+                console.error('خطأ في تشغيل الصوت:', event);
+                currentTextDiv.style.display = 'none';
+                currentSpeech = null;
+                alert('حدث خطأ في تشغيل الصوت. يرجى التأكد من دعم المتصفح لميزة تحويل النص إلى كلام.');
+            };
+            
+            // بدء الكلام
+            window.speechSynthesis.speak(utterance);
+            currentSpeech = utterance;
+        }
+        
+        // دالة إيقاف الصوت
+        function stopAudio() {
+            if (currentSpeech) {
+                window.speechSynthesis.cancel();
+                currentTextDiv.style.display = 'none';
+                currentSpeech = null;
+            }
+        }
+        
+        // إضافة نص ثالث للاستماع
+        const text3Btn = document.createElement('button');
+        text3Btn.className = 'audio-btn';
+        text3Btn.innerHTML = 'الاستماع للنص 3 (بطيء)';
+        text3Btn.onclick = function() { playText('text3', 0.7); };
+        
+        // إضافة نص رابع للاستماع
+        const text4Btn = document.createElement('button');
+        text4Btn.className = 'audio-btn';
+        text4Btn.innerHTML = 'الاستماع للنص 4 (طبيعي)';
+        text4Btn.onclick = function() { playText('text4', 1); };
+        
+        // إضافة النصوص الإضافية
+        texts.text3 = `Artificial Intelligence (AI) refers to how computers can do tasks that are usually done by intelligent humans. As a result, AI computers can now do amazing things, including writing songs, solving scientific problems and even helping to find cures for diseases. People are also using AI more and more in everyday life and although it might make many aspects of life easier, it could also make things worse, especially for our children.`;
+        
+        arabicTexts.text3 = `يشير الذكاء الاصطناعي (AI) إلى كيفية قيام الحواسيب بمهام عادة ما تنجز عن طريق الذكاء البشري. ونتيجة لذلك، تستطيع حواسيب الذكاء الاصطناعي الآن القيام بأعمال مذهلة، تتضمن كتابة الأغاني، حل المشكلات العلمية و حتى أيضًا المساعدة في إيجاد علاجات للأمراض. يستخدم الناس أيضًا الذكاء الاصطناعي أكثر فأكثر في الحياة اليومية وبالرغم من أنه سهل الكثير من مظاهر الحياة بشكل أكبر، قد يجعل أشياء أكثر سوءاً خاصة للأطفال!`;
+        
+        texts.text4 = `A recent study in the UK revealed that only about 25% of adults in the UK can hold a conversation in a foreign language. This was attributed to a mixture of cultural reasons and past government policies. However, language learning is now being prioritised in schools. French, Spanish and German are three of the languages identified as the most important.`;
+        
+        arabicTexts.text4 = `كشفت دراسة حديثة في المملكة المتحدة أن حوالي 25% فقط من البالغين في المملكة المتحدة يمكنهم إجراء محادثة بلغة أجنبية. يُعزى ذلك إلى مزيج من الأسباب الثقافية والسياسات الحكومية السابقة. ومع ذلك، يتم الآن إعطاء الأولوية لتعلم اللغة في المدارس. الفرنسية والإسبانية والألمانية هي ثلاث لغات من أهم اللغات.`;
+        
+        // إضافة الأزرار إلى واجهة المستخدم
+        document.querySelector('.audio-controls').appendChild(text3Btn);
+        document.querySelector('.audio-controls').appendChild(text4Btn);
+        
+        // دالة لعرض/إخفاء الإجابة
+        function toggleAnswer(answerId) {
+            const answer = document.getElementById(answerId);
+            if (answer.style.display === 'block') {
+                answer.style.display = 'none';
+            } else {
+                answer.style.display = 'block';
+            }
+        }
+        
+        // دالة لاختيار إجابة في التمارين
+        function selectOption(optionElement, exerciseId) {
+            // إزالة التحديد من جميع الخيارات في نفس التمرين
+            const exercise = document.getElementById(exerciseId);
+            const allOptions = exercise.querySelectorAll('.option');
+            allOptions.forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // تحديد الخيار المختار
+            optionElement.classList.add('selected');
+        }
+        
+        // دالة للتحقق من الإجابة
+        function checkAnswer(exerciseId) {
+            const exercise = document.getElementById(exerciseId);
+            const selectedOption = exercise.querySelector('.option.selected');
+            
+            if (!selectedOption) {
+                alert('الرجاء اختيار إجابة أولاً / Please select an answer first.');
+                return;
+            }
+            
+            const isCorrect = selectedOption.getAttribute('data-correct') === 'true';
+            const feedback = exercise.querySelector('.feedback');
+            
+            if (isCorrect) {
+                feedback.textContent = 'إجابة صحيحة! ✓ Correct Answer!';
+                feedback.className = 'feedback correct';
+                selectedOption.classList.add('correct-answer');
+            } else {
+                feedback.textContent = 'إجابة خاطئة! ✗ Incorrect Answer!';
+                feedback.className = 'feedback incorrect';
+                selectedOption.classList.add('incorrect-answer');
+                
+                // إظهار الإجابة الصحيحة
+                const correctOption = exercise.querySelector('.option[data-correct="true"]');
+                if (correctOption) {
+                    correctOption.classList.add('correct-answer');
+                }
+            }
+            
+            feedback.style.display = 'block';
+        }
+        
+        // دالة لعرض الإجابة الصحيحة
+        function showAnswer(exerciseId) {
+            const exercise = document.getElementById(exerciseId);
+            const correctOption = exercise.querySelector('.option[data-correct="true"]');
+            const feedback = exercise.querySelector('.feedback');
+            
+            if (correctOption) {
+                feedback.textContent = 'الإجابة الصحيحة هي: ' + correctOption.textContent + ' / Correct answer is: ' + correctOption.textContent;
+                feedback.className = 'feedback correct';
+                feedback.style.display = 'block';
+                
+                // إظهار الإجابة الصحيحة
+                correctOption.classList.add('correct-answer');
+                
+                // إزالة التحديد من أي خيار محدد
+                const allOptions = exercise.querySelectorAll('.option');
+                allOptions.forEach(opt => {
+                    opt.classList.remove('selected', 'incorrect-answer');
+                });
+            }
+        }
+        
+        // إضافة التنقل السلس عند النقر على روابط الفهرس
+        document.querySelectorAll('.toc a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
